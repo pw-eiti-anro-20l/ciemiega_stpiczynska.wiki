@@ -20,18 +20,18 @@ Opis plików źródłowych:
 
 Treść:
 
-**____`````<launch>`````____**
+<launch>
 
-    **____`````<node pkg="turtlesim" name="sim" type="turtlesim_node"/>`````____**
+    <node pkg="turtlesim" name="sim" type="turtlesim_node"/>
 
-    **____`````<node pkg="lab1" name="controller" type="turtle_controller.py">`````____**
-        **____`````<param name="forward" value="w"/>`````____**
-	**____`````<param name="backward" value="s"/>`````____**
-    	**____`````<param name="left" value="a"/>`````____**
-    	**____`````<param name="right" value="d"/>`````____**
-    **____`````</node>`````____**
+    <node pkg="lab1" name="controller" type="turtle_controller.py">
+        <param name="forward" value="w"/>
+	<param name="backward" value="s"/>
+    	<param name="left" value="a"/>
+    	<param name="right" value="d"/>
+    </node>
 
-**____`````</launch>`````____**
+</launch>
 
 Opis:
 Pierwszy stworzony węzeł, o nazwie "sim", służy do wyświetlenia pliku z żółwiem, który ma się poruszać.
