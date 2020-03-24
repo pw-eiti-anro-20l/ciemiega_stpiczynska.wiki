@@ -97,7 +97,7 @@ Opis struktury systemu wraz z użytymi mechanizmami komunikacji:
 
 Strukturę systemu opisuje graf wywołany komendą:
 rosrun rqt_graph rqt_graph
-Graf ten można znaleźć na:
+
 ![](https://github.com/klaudiii/images/blob/master/grafROS1.JPG)
 
 System ten opiera się na dwóch węzłach (opisanych w pliku launch). Te dwa węzły komunikują się między sobą poprzez temat "turtle1/cmd_vel".
