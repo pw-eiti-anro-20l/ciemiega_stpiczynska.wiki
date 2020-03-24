@@ -41,14 +41,14 @@ Drugi węzeł, o nazwie "controller", służy do kontrolowania ruchu żółwia. 
 
 Treść:
 
-`#!/usr/bin/env python`
+#!/usr/bin/env python
 
-`import rospy`
-`import curses`
-`from geometry_msgs.msg import Twist`
+import rospy
+import curses
+from geometry_msgs.msg import Twist
 
-`def assign(key, controlKeys):`
-    `newMsg = Twist()`
+def assign(key, controlKeys):
+    newMsg = Twist()
 
     `if key == ord(controlKeys['forward']):`
         `newMsg.linear.x = 2`
