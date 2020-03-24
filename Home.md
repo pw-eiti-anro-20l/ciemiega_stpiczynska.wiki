@@ -9,7 +9,9 @@ Stworzyliśmy program do sterowania żółwiem za pomocą następujących klawis
 Jak uruchomić program:
 1)Po sklonowaniu repozytorium w katalogu przestrzeni roboczej ROS-a należy skompilować plik za pomocą polecenia:
      catkin_make
-2)Program uruchamia się za pomocą polecenia:
+2)W innym terminalu odpalić roscore
+3)W terminalu z katalogiem przestrzeni roboczej ROS-a wpisać source ./devel/setup.bash
+4)Program uruchamia się za pomocą polecenia:
      roslaunch lab1 launcher_lab1.launch
 
 Opis plików źródłowych:
@@ -39,59 +41,59 @@ Drugi węzeł, o nazwie "controller", służy do kontrolowania ruchu żółwia. 
 
 Treść:
 
-#!/usr/bin/env python
+`#!/usr/bin/env python`
 
-import rospy
-import curses
-from geometry_msgs.msg import Twist
+`import rospy`
+`import curses`
+`from geometry_msgs.msg import Twist`
 
-def assign(key, controlKeys):
-    newMsg = Twist()
+`def assign(key, controlKeys):`
+    `newMsg = Twist()`
 
-    if key == ord(controlKeys['forward']):
-        newMsg.linear.x = 2
-    elif key == ord(controlKeys['backward']):
-        newMsg.linear.x = -2
-    elif key == ord(controlKeys['left']):
-        newMsg.angular.z = 2
-    elif key == ord(controlKeys['right']):
-        newMsg.angular.z = -2
+    `if key == ord(controlKeys['forward']):`
+        `newMsg.linear.x = 2`
+    `elif key == ord(controlKeys['backward']):`
+        `newMsg.linear.x = -2`
+    `elif key == ord(controlKeys['left']):`
+        `newMsg.angular.z = 2`
+    `elif key == ord(controlKeys['right']):`
+        `newMsg.angular.z = -2`
     
-    return newMsg
+    `return newMsg`
 
 
-def controller():
-    pub = rospy.Publisher('turtle1/cmd_vel', Twist, queue_size=10)
-    rospy.init_node('controller', anonymous=True)
-    rate = rospy.Rate(50) # 50hz
+`def controller():`
+    `pub = rospy.Publisher('turtle1/cmd_vel', Twist, queue_size=10)`
+    `rospy.init_node('controller', anonymous=True)`
+    `rate = rospy.Rate(50) # 50hz`
 
-    stdcr = curses.initscr()
-    stdcr.nodelay(1)
+    `stdcr = curses.initscr()`
+    `stdcr.nodelay(1)`
 
-    controlKeys = rospy.get_param('controller')
+    `controlKeys = rospy.get_param('controller')`
 
-    newMsg = Twist()
+    `newMsg = Twist()`
 
-    while not rospy.is_shutdown():
-        key = stdcr.getch()
-        newMsg = assign(key, controlKeys)
-        #rospy.loginfo(newMsg)
-        pub.publish(newMsg)
-        rate.sleep()
+    `while not rospy.is_shutdown():`
+        `key = stdcr.getch()`
+        `newMsg = assign(key, controlKeys)`
+        `#rospy.loginfo(newMsg)`
+        `pub.publish(newMsg)`
+        `rate.sleep()`
 
-if __name__ == '__main__':
-    try:
+`if __name__ == '__main__':`
+    `try:`
 
-        controller()
-    except rospy.ROSInterruptException:
-        pass
+        `controller()`
+    `except rospy.ROSInterruptException:`
+        `pass`
 
 Opis:
 W tym pliku został utworzone dwie funkcje. 
 
 Pierwsza z nich assign(key, controlKeys) odpowiada za wczytanie z klawiatury klawisza i za pomocą serwera parametrów odczytanie jaką wiadomość dotyczącą trajektorii ruchu żółwia ma wysłać.
 
-Druga controller() jest to funkcja wywoływana z częstotliwością 50Hz. Tworzy ona temat (topic) o nazwie "turtle1/cmd_vel" do komunikacji pomiędzy dwoma stworzonymi węzłami. W tej funkcji, za pomocą odwołania się do funkcji assign() zczytywany jest z klawiatury klawisz, za pomocą tematu przesyłana jest wiadomość do węzła "sim" i ruch żółwia jest wykonywany.
+Druga controller() tworzy temat (topic) o nazwie "turtle1/cmd_vel" do komunikacji pomiędzy dwoma stworzonymi węzłami. W tej funkcji, za pomocą odwołania się do funkcji assign() zczytywany jest z klawiatury klawisz, za pomocą tematu przesyłana jest wiadomość do węzła "sim" i ruch żółwia jest wykonywany.
 
 Opis struktury systemu wraz z użytymi mechanizmami komunikacji:
 
@@ -100,7 +102,7 @@ rosrun rqt_graph rqt_graph
 
 ![](https://github.com/klaudiii/images/blob/master/grafROS1.JPG)
 
-System ten opiera się na dwóch węzłach (opisanych w pliku launch). Te dwa węzły komunikują się między sobą poprzez temat "turtle1/cmd_vel".
+
 
 ***
 
