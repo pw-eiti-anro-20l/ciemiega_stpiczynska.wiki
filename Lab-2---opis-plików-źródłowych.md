@@ -71,23 +71,23 @@ Poźniej następuje zdefiniowanie kolorów, czlonów oraz stawówów.
 
 Przykładowy opis członu:
 
-  <link name="link2">
-    <visual>
-      <geometry>
-        <box size="${props['i3']['l_len']} ${param['l_width']} ${param['l_height']}"/>
-      </geometry>
-      <origin xyz="${props['i3']['l_xyz']}" rpy="${props['i3']['l_rpy']}"/>
-      <material name="white"/>
-    </visual>
-  </link>
+`  <link name="link2">`
+    `<visual>`
+      `<geometry>`
+        `<box size="${props['i3']['l_len']} ${param['l_width']} ${param['l_height']}"/>`
+      `</geometry>`
+      `<origin xyz="${props['i3']['l_xyz']}" rpy="${props['i3']['l_rpy']}"/>`
+      `<material name="white"/>`
+    `</visual>`
+  `</link>`
 
 Widać tutaj zdefiniowanie jego wielkości (za pomocą parametrów zczytanych z plików yaml), koloru, oraz jego położenia opisanego w ten sposób, żeby łączył się on z kolejnym członem.
 
 Przykładowy opis stawu:
 
-  <joint name="joint2" type="fixed">
-    <parent link="link1"/>
-    <child link="link2"/>
-    <axis xyz="0 0 1"/>
-    <origin xyz="${props['i2']['j_xyz']}" rpy="${props['i2']['j_rpy']}"/>
-  </joint>
+`  <joint name="joint2" type="fixed">`
+    `<parent link="link1"/>`
+    `<child link="link2"/>`
+    `<axis xyz="0 0 1"/>`
+    `<origin xyz="${props['i2']['j_xyz']}" rpy="${props['i2']['j_rpy']}"/>`
+  `</joint>`
