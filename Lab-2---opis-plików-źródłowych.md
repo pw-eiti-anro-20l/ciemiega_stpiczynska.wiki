@@ -67,27 +67,16 @@ Jedną z pierwszych czynności jest odczytanie parametrów z plików yaml:
     <xacro:property name="props" value="${load_yaml('..//yaml/urdf.yaml')}"/>
     <xacro:property name="param" value="${load_yaml('..//yaml/param.yaml')}"/>
 
-Poźniej następuje zdefiniowanie kolorów, czlonów oraz stawówów.
+Poźniej następuje zdefiniowanie kolorów, członów oraz stawów.
 
-Przykładowy opis członu:
+Jeśli chodzi o człony, można zauważyć, że zdefiniowanie są jego wielkości (za pomocą parametrów zczytanych z plików yaml), koloru, oraz jego początku (ang. origin) opisanego w ten sposób, żeby łączył się on z kolejnym członem.
 
-  <link name="link2">
-    <visual>
-      `<geometry>`
-        `<box size="${props['i3']['l_len']} ${param['l_width']} ${param['l_height']}"/>`
-      `</geometry>`
-      `<origin xyz="${props['i3']['l_xyz']}" rpy="${props['i3']['l_rpy']}"/>`
-      `<material name="white"/>`
-    `</visual>`
-  `</link>`
+Natomiast w przypadku stawów każdy z nich ma opisane, który człon jest jego rodzicem oraz dzieckiem, wokół której osi się obraca oraz jego początek (ang.origin), aby było to zgodne z tabelą parametrów DH.
 
-Widać tutaj zdefiniowanie jego wielkości (za pomocą parametrów zczytanych z plików yaml), koloru, oraz jego położenia opisanego w ten sposób, żeby łączył się on z kolejnym członem.
+5.2 Plik dynamic.urdf.xacro
 
-Przykładowy opis stawu:
+Ten plik jest analogiczny do pliku static.urdf.xacro, z tą róźnicą, że jest tam zdefiniowany inny typ stawów. Mianowicie:
 
-`  <joint name="joint2" type="fixed">`
-    `<parent link="link1"/>`
-    `<child link="link2"/>`
-    `<axis xyz="0 0 1"/>`
-    `<origin xyz="${props['i2']['j_xyz']}" rpy="${props['i2']['j_rpy']}"/>`
-  `</joint>`
+`  <joint name="joint2" type="continuous">`
+
+W ten sposób umożliwione jest użytkownikowi za pomocą GUI sterowanie stawami.
