@@ -2,93 +2,19 @@
 
 1.1 Plik control.launch:
 
-Treść:
+   Plik ten służy do włączenia GUI za pomocą którego można sterować stawami tworzonego robota.
 
-`<launch>`
+1.2 Plik display_static.launch
 
-    `<arg name="gui" default="true" />`
+   W tym pliku tworzymy dwa węzły o nazwach "robot_state_publisher" oraz "rviz":
 
-    `<param name="use_gui" value="$(arg gui)"/>`
-	
-    `<node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher"/>`
+`    <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"/>`
+    `<node name="rviz" pkg="rviz" type="rviz" args ="-d $(arg rvizconfig)" required="true"/>`
+   
+   Ma to na celu uruchomienie w programienie Rviz modelu robota opisanego w pliku static.urdf.xacro.
+   Jednocześnie za pomocą xacro wczytujemy parametry robota.
 
-`</launch>`
+1.3 Plik display_dynamic.launch
 
-Opis:
+    Jest to plik analogiczny do tego opisanego w punkcie 1.2, z tą róźnicą, że uruchamiany jest program opisany w pliku dynamic.urdf.xacro (czyli ten, w którym uwzględnione jest poruszanie stawami).
 
-`<?xml version="1.0"?>`
-`<robot name="model" xmlns:xacro="http://ros.org/wiki/xacro">`
-
-    `<xacro:property name="props" value="${load_yaml('..//yaml/urdf.yaml')}"/>`
-    `<xacro:property name="param" value="${load_yaml('..//yaml/param.yaml')}"/>`
-
-    `<material name="blue">`
-        `<color rgba="0 0 0.8 1"/>`
-    `</material>`
-
-    `<material name="white"> `
-        `<color rgba="1 1 1 1"/>`
-    `</material>`
-
-  `<link name="base_link">`
-    `<visual>`
-      `<geometry>`
-        `<box size="${param['base_w']} ${param['base_l']} ${param['base_h']}"/>`
-      `</geometry>`
-      `<origin xyz="0 0 -0.09"/>`
-      `<material name="blue"/>`
-    `</visual>`
-  `</link>`
-
-  `<link name="link1">`
-     `<visual>`
-      `<geometry>`
-         `<box size="${props['i2']['l_len']} ${param['l_width']} ${param['l_height']}"/>`
-      `</geometry>`
-      `<origin xyz="${props['i2']['l_xyz']}" rpy="${props['i2']['l_rpy']}"/>`
-      `<material name="blue"/>`
-    `</visual>`
-  `</link>`
-
-  `<link name="link2">`
-    `<visual>`
-      `<geometry>`
-        `<box size="${props['i3']['l_len']} ${param['l_width']} ${param['l_height']}"/>`
-      `</geometry>`
-      `<origin xyz="${props['i3']['l_xyz']}" rpy="${props['i3']['l_rpy']}"/>`
-      `<material name="white"/>`
-    `</visual>`
-  `</link>`
-
-  `<link name="link3">`
-    `<visual>`
-      `<geometry>`
-        `<cylinder length="${param['link3_len']}" radius="${param['link3_rad']}"/>`
-      `</geometry>`
-      `<origin xyz="${param['link3_len']/2} 0 0" rpy="0 1.57 0"/>`
-      `<material name="blue"/>`
-    `</visual>`
-  `</link>`
-
-  `<joint name="base_link_to_link1" type="continuous">`
-    `<parent link="base_link"/>`
-    `<child link="link1"/>`
-    `<axis xyz="0 0 1"/>`
-  `</joint>`
-
-
-  `<joint name="joint2" type="continuous">`
-    `<parent link="link1"/>`
-    `<child link="link2"/>`
-    `<axis xyz="0 0 1"/>`
-    `<origin xyz="${props['i2']['j_xyz']}" rpy="${props['i2']['j_rpy']}"/>`
-  `</joint>`
-
-  `<joint name="joint3" type="continuous">`
-    `<parent link="link2"/>`
-    `<child link="link3"/>`
-    `<axis xyz="0 0 1"/>`
-    `<origin xyz="${props['i3']['j_xyz']}" rpy="${props['i3']['j_rpy']}"/>`
-  `</joint>`
-
-`</robot>`
