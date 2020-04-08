@@ -57,3 +57,37 @@ Jest to plik, do którego w programie dh_to_urdf.py zapisywane są przetworzone 
 4.3 Plik param.yaml 
 
 W tym pliku znajdują się pozostałe parametry robota (np. wielkość podstawy robota), które potem są wczytywane za pomocą xacro.
+
+5. Pliki w katalogu urdf
+
+5.1 Plik static.urdf.xacro
+
+Jedną z pierwszych czynności jest odczytanie parametrów z plików yaml:
+
+    <xacro:property name="props" value="${load_yaml('..//yaml/urdf.yaml')}"/>
+    <xacro:property name="param" value="${load_yaml('..//yaml/param.yaml')}"/>
+
+Poźniej następuje zdefiniowanie kolorów, czlonów oraz stawówów.
+
+Przykładowy opis członu:
+
+  <link name="link2">
+    <visual>
+      <geometry>
+        <box size="${props['i3']['l_len']} ${param['l_width']} ${param['l_height']}"/>
+      </geometry>
+      <origin xyz="${props['i3']['l_xyz']}" rpy="${props['i3']['l_rpy']}"/>
+      <material name="white"/>
+    </visual>
+  </link>
+
+Widać tutaj zdefiniowanie jego wielkości (za pomocą parametrów zczytanych z plików yaml), koloru, oraz jego położenia opisanego w ten sposób, żeby łączył się on z kolejnym członem.
+
+Przykładowy opis stawu:
+
+  <joint name="joint2" type="fixed">
+    <parent link="link1"/>
+    <child link="link2"/>
+    <axis xyz="0 0 1"/>
+    <origin xyz="${props['i2']['j_xyz']}" rpy="${props['i2']['j_rpy']}"/>
+  </joint>
