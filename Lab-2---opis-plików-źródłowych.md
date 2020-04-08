@@ -71,8 +71,8 @@ Poźniej następuje zdefiniowanie kolorów, czlonów oraz stawówów.
 
 Przykładowy opis członu:
 
-`  <link name="link2">`
-    `<visual>`
+  <link name="link2">
+    <visual>
       `<geometry>`
         `<box size="${props['i3']['l_len']} ${param['l_width']} ${param['l_height']}"/>`
       `</geometry>`
