@@ -3,12 +3,6 @@
 1.1 Plik control.launch:
 
 Treść:
-`<launch>`
-    `<arg name="gui" default="true" />`
 
-    `<param name="use_gui" value="$(arg gui)"/>`
-	
-    `<node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher"/>`
-`</launch>`
 
 Opis:
