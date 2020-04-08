@@ -27,12 +27,13 @@
 W tym pliku zostałą utworzona funkcja convert_to_urdf() na początku której zdefiniowane jest z jakiego pliku zostaną odczytane dane i do jakiego zostaną zapisane.
 W dalszej kolejność zczytywane są dane (parametry DH robota) i na podstawie wzorów obliczona jest macierz przekształcenia jednorodnego:
 
-`            tz = translation_matrix((0, 0, d))  `
-            `rz = rotation_matrix(theta, z_axis)    `
-            `tx = translation_matrix((a, 0, 0))  `
-            `rx = rotation_matrix(alpha, x_axis)  `
+            tz = translation_matrix((0, 0, d))  
+            rz = rotation_matrix(theta, z_axis)    
+            tx = translation_matrix((a, 0, 0))  
+            rx = rotation_matrix(alpha, x_axis)  
 
-            `dh_matrix = concatenate_matrices(tz, rz, tx, rx)  `
+            dh_matrix = concatenate_matrices(tz, rz, tx, rx)  
 
 Z niej można odczytać takie paramtry takie jak np. j_xyz oraz l_rpy, które w odpowiedniej formie zapisane są do plik urdf.yaml.
+
 Na koniec programu dana funkcja jest wywoływana.
