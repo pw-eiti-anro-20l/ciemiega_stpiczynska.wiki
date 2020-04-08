@@ -37,3 +37,23 @@ W dalszej kolejność zczytywane są dane (parametry DH robota) i na podstawie w
 Z niej można odczytać takie paramtry takie jak np. j_xyz oraz l_rpy, które w odpowiedniej formie zapisane są do plik urdf.yaml.
 
 Na koniec programu dana funkcja jest wywoływana.
+
+3. Pliki w katalogu rviz
+
+3.1 Plik display.rviz
+
+Jest to plik, w którym znajdują się konfiguracyjne parametry Rviz.
+
+4. Pliki w katalogu yaml
+
+4.1 Plik dh.json
+
+Jest to plik, z którego w programie dh_to_urdf.py zczytywane są parametry DH.
+
+4.2 Plik urdf.yaml
+
+Jest to plik, do którego w programie dh_to_urdf.py zapisywane są przetworzone parametry DH.
+
+4.3 Plik param.yaml 
+
+W tym pliku znajdują się pozostałe parametry robota (np. wielkość podstawy robota), które potem są wczytywane za pomocą xacro.
