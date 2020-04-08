@@ -8,3 +8,11 @@ Zaleca się korzystać z ROS w wersji Melodic dla Ubuntu 18.04. Aby uruchomić s
       * `roslaunch lab2 display_dynamic.launch`,
       * w osobnym terminalu: `roslaunch lab2 control.launch`,
 1. Program zamknąć należy poleceniem `Ctrl+C` w odpowiednich oknach terminala.
+
+## Struktura manipulatora
+Manipulator składa się z czterech członów i trzech stawów:
+* człon 0 - nieruchoma podstawa,
+* człon 1 - niewidoczny, co wynika z parametrów DH,
+* człon 2 - prostopadłościenne ramię,
+* człon 3 - pozwala na zaobserwowanie ruchu stawu 3.
+Wszystkie stawy obracają się pod dowolnym kątem wokół osi z. Manipulator przedstawiono na rysunku:
