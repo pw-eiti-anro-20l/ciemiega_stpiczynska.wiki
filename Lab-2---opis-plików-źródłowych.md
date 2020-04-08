@@ -8,8 +8,8 @@
 
    W tym pliku tworzymy dwa węzły o nazwach "robot_state_publisher" oraz "rviz":
 
-`    <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"/>`
-    `<node name="rviz" pkg="rviz" type="rviz" args ="-d $(arg rvizconfig)" required="true"/>`
+    <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"/>
+    <node name="rviz" pkg="rviz" type="rviz" args ="-d $(arg rvizconfig)" required="true"/>
    
    Ma to na celu uruchomienie w programienie Rviz modelu robota opisanego w pliku static.urdf.xacro.
    Jednocześnie za pomocą xacro wczytujemy parametry robota.
