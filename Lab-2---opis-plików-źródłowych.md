@@ -16,5 +16,6 @@
 
 1.3 Plik display_dynamic.launch
 
-    Jest to plik analogiczny do tego opisanego w punkcie 1.2, z tą róźnicą, że uruchamiany jest program opisany w pliku dynamic.urdf.xacro (czyli ten, w którym uwzględnione jest poruszanie stawami).
+   
+ Jest to plik analogiczny do tego opisanego w punkcie 1.2, z tą róźnicą, że uruchamiany jest program opisany w pliku dynamic.urdf.xacro (czyli ten, w którym uwzględnione jest poruszanie stawami).
 
