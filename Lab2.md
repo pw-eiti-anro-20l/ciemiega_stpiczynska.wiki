@@ -17,4 +17,6 @@ Manipulator składa się z czterech członów i trzech stawów:
 * człon 3 - pozwala na zaobserwowanie ruchu stawu 3.
 
 Wszystkie stawy obracają się pod dowolnym kątem wokół osi z. Manipulator przedstawiono na rysunku:
+
 ![](https://user-images.githubusercontent.com/28408329/78796460-a0fa7a00-79b6-11ea-9e00-a9d2b27b5797.jpg)
+dfghgfddsdfxhcythg
