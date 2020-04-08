@@ -30,4 +30,8 @@ Dla wersji dynamicznej struktura rozszerzona jest o jeden węzeł na początku. 
 ![](https://user-images.githubusercontent.com/28408329/78796455-9fc94d00-79b6-11ea-926c-40c1201e99df.png)
 
 ## Testy
-bababa
+Przetestowane zostało poruszanie robotem z użyciem joint_state_publisher. Kolejnym krokiem w rozwijaniu modelu mogłoby być np dodanie ograniczeń ruchu poszczególnych stawów (by uniknąć kolizji), jednak wykraczało to poza materiał tego laboratorium. Z pomocą rqt_plot został sporządzony wykres zmiennych pozycji poszczególnych stawów po wywołania polecenia "randomize".
+
+![](https://user-images.githubusercontent.com/28408329/78801459-06516980-79bd-11ea-8463-97ab57cdd293.png)
+
+Widać, że temat /joint_states zawiera informacje o aktualnej pozycji wszystkich stawów.
