@@ -19,4 +19,15 @@ Manipulator składa się z czterech członów i trzech stawów:
 Wszystkie stawy obracają się pod dowolnym kątem wokół osi z. Manipulator przedstawiono na rysunku:
 
 ![](https://user-images.githubusercontent.com/28408329/78796460-a0fa7a00-79b6-11ea-9e00-a9d2b27b5797.jpg)
-dfghgfddsdfxhcythg
+
+## Struktura systemu
+Dla wersji statycznej struktura składa się z dwóch węzłów: /robot_state_publisher wykorzystuje plik urdf i wysyła te informacje do n_rviz poprzez temat /tf. Schemat wygenerowany rqt_graph:
+
+![](https://user-images.githubusercontent.com/28408329/78796457-a0fa7a00-79b6-11ea-9ed1-03256890b468.png)
+
+Dla wersji dynamicznej struktura rozszerzona jest o jeden węzeł na początku. /joint_state_publisher poprzez temat /joint_states wysyła do /robot_state_publisher informacje o aktualnym położeniu stawów. Schemat wygenerowany rqt_graph:
+
+![](https://user-images.githubusercontent.com/28408329/78796455-9fc94d00-79b6-11ea-926c-40c1201e99df.png)
+
+## Testy
+bababa
