@@ -96,12 +96,12 @@ Jeśli chodzi o człony, można zauważyć, że zdefiniowanie są jego wielkośc
 
 Natomiast w przypadku stawów każdy z nich ma opisane, który człon jest jego rodzicem oraz dzieckiem, wokół której osi się obraca oraz jego początek (ang.origin), aby było to zgodne z tabelą parametrów DH. Jest również zdefiniowany typ stawów "revolute" wraz z podaniem ograniczeń ruchu.
 
-# 6. Katalog główn
+# 6. Katalog główny
 
-## dh.json
+## 6.1 dh.json
 
 Jest to plik, z którego sczytywane są parametry DH.
 
-## rest.json
+## 6.2 rest.json
 
 Jest to plik, z którego sczytywane są restrykcje ruchu poszczególnych stawów robota.
