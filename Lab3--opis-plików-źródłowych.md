@@ -20,7 +20,7 @@
  
 ## 1.4 both.launch
 
-   Uruchamia obie wersje algorytmu do przeliczania pozycji robota z użyciem KDL oraz do wysyłania obliczonych pozycji do Rviz.
+   Uruchamia obie wersje algorytmu do przeliczania pozycji robota oraz do wysyłania obliczonych pozycji do Rviz.
  
 # 2. Katalog src
 
