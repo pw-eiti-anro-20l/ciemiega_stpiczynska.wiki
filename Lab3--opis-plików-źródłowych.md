@@ -29,10 +29,10 @@
 W tym pliku zostałą utworzona funkcja convert_to_urdf() na początku której zdefiniowane jest z jakiego pliku zostaną odczytane dane i do jakiego zostaną zapisane.
 W dalszej kolejność zczytywane są dane (parametry DH robota) i na podstawie wzorów obliczona jest macierz przekształcenia jednorodnego:
 
-            ```tz = translation_matrix((0, 0, d))  
+            tz = translation_matrix((0, 0, d))  
             rz = rotation_matrix(theta, z_axis)    
             tx = translation_matrix((a, 0, 0))  
-            rx = rotation_matrix(alpha, x_axis)  ```
+            rx = rotation_matrix(alpha, x_axis)
 
             dh_matrix = concatenate_matrices(tz, rz, tx, rx)  
 
@@ -43,11 +43,11 @@ Na koniec programu dana funkcja jest wywoływana.
 ## 2.2 noKdl.py
 
 W tym pliku przeliczana oraz wysyłana na topic jest pozycja ostatniego członu robota bez użycia KDL. Parametry sczytywane są z pliku dh.json a ograniczenia ruchu poszczególnych członów z pliku rest.json. Za pomocą poleceń:
-          tz = translation_matrix((0, 0, d))
-          rz = rotation_matrix(data.position[2], zaxis)
-          tx = translation_matrix((a, 0, 0))
-          rx = rotation_matrix(al, xaxis)
-          T3 = concatenate_matrices(rx, tx, rz, tz)
+          `tz = translation_matrix((0, 0, d))`
+          `rz = rotation_matrix(data.position[2], zaxis)`
+          `tx = translation_matrix((a, 0, 0))`
+          `rx = rotation_matrix(al, xaxis)`
+          `T3 = concatenate_matrices(rx, tx, rz, tz)`
 obliczana jest pozycja poszczególnych członów.
 
 
