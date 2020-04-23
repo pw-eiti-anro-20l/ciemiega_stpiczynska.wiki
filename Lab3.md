@@ -4,8 +4,8 @@ Zaleca się korzystać z ROS w wersji Melodic dla Ubuntu 18.04. Aby uruchomić s
 1. W terminalu folderze lab3/src:
 
    `chmod +x dh_to_urdf.py
-   chmod +x noKdl.py
-   chmod +x withKdl.py`
+chmod +x noKdl.py
+chmod +x withKdl.py`
 
 1. W terminalu w folderze roboczym catkin wpisać polecenie `source devel/setup.bash`,
 1. W osobnym terminalu wpisać:
