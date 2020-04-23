@@ -29,3 +29,5 @@ Pierwszy schemat z rqt_graph jest bardziej czytelny jesdnak nie pokazuje połąc
 W ramach testów sprawdzone zostało, czy pozycja końcówki robota obliczona w obu wariantach algorytmu zgadza się z rzeczywistą pozycją robota. W tym celu zmieniana była pozycja robota i porównywana z wizualizacją wyników działania algorytmów. Na poniższych zdjęciach widać, że w obu przedstawionych przypadkach algorytmy działały poprawnie (noKdl krótsze, withKdl dłuższe). Dodatkowo dla pozycji robota spoza dozwolonych wartości określonych w pliku rest.json oba algorytmy wysyłały informacje o błędzie oraz nie wysyłały nowej pozycji robota do rviz.
 
 ![](https://user-images.githubusercontent.com/28408329/80094939-6de3e900-8567-11ea-8c76-bf3f8a34c565.png)
+
+![](https://user-images.githubusercontent.com/28408329/80094943-6f151600-8567-11ea-894d-73cd52b7b15a.png)
