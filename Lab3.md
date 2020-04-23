@@ -21,6 +21,9 @@ Zaleca się korzystać z ROS w wersji Melodic dla Ubuntu 18.04. Aby uruchomić s
 ## Struktura systemu
 
 Pierwszy schemat z rqt_graph jest bardziej czytelny jesdnak nie pokazuje połączenia topiców obu wariantów algorytmu z rviz. Zostały one pokazane na drugiej wersji schematu.
+![](https://user-images.githubusercontent.com/28408329/80094457-8dc6dd00-8566-11ea-888c-b2068436dc93.png)
+![](https://user-images.githubusercontent.com/28408329/80094453-8c95b000-8566-11ea-98a7-4ceb5cf20bc4.png)
+
 
 ## Testy
 Przetestowane zostało poruszanie robotem z użyciem joint_state_publisher. Kolejnym krokiem w rozwijaniu modelu mogłoby być np dodanie ograniczeń ruchu poszczególnych stawów (by uniknąć kolizji), jednak wykraczało to poza materiał tego laboratorium. Z pomocą rqt_plot został sporządzony wykres zmiennych pozycji poszczególnych stawów po wywołania polecenia "randomize".
