@@ -44,11 +44,23 @@ Na koniec programu dana funkcja jest wywoływana.
 
 W tym pliku przeliczana oraz wysyłana na topic jest pozycja ostatniego członu robota bez użycia KDL. Parametry sczytywane są z pliku dh.json a ograniczenia ruchu poszczególnych członów z pliku rest.json. Za pomocą poleceń:
 
-          `tz = translation_matrix((0, 0, d))
+          tz = translation_matrix((0, 0, d))
           rz = rotation_matrix(data.position[2], zaxis)
           tx = translation_matrix((a, 0, 0))
           rx = rotation_matrix(al, xaxis)
-          T3 = concatenate_matrices(rx, tx, rz, tz)`
+          T3 = concatenate_matrices(rx, tx, rz, tz)
+
+obliczana jest pozycja poszczególnych członów.
+
+## 2.3 withKdl.py
+
+W tym pliku przeliczana oraz wysyłana na topic jest pozycja ostatniego członu robota z użyciem KDL. Parametry sczytywane są z pliku dh.json a ograniczenia ruchu poszczególnych członów z pliku rest.json. Za pomocą poleceń:
+
+         a, d, al, th = params['i'+str(i)]
+        al, a, d, th = float(al), float(a), float(d), float(th)
+        frame = frameFactory.DH(a, al, d, th)
+        joint = kdl.Joint(kdl.Joint.RotZ)
+        kdlChain.addSegment(kdl.Segment(joint, frame))
 
 obliczana jest pozycja poszczególnych członów.
 
@@ -61,21 +73,17 @@ Jest to plik, w którym znajdują się konfiguracyjne parametry Rviz.
 
 # 4. Katalog yaml
 
-## 4.1 dh.json
-
-Jest to plik, z którego w programie dh_to_urdf.py zczytywane są parametry DH.
-
-## 4.2 urdf.yaml
+## 4.1 urdf.yaml
 
 Jest to plik, do którego w programie dh_to_urdf.py zapisywane są przetworzone parametry DH.
 
-## 4.3 param.yaml 
+## 4.2 param.yaml 
 
 W tym pliku znajdują się pozostałe parametry robota (np. wielkość podstawy robota), które potem są wczytywane za pomocą xacro.
 
 # 5. Katalog urdf
 
-## 5.1 static.urdf.xacro
+## 5.1 dynamic.urdf.xacro
 
 Jedną z pierwszych czynności jest odczytanie parametrów z plików yaml:
 
@@ -86,12 +94,14 @@ Poźniej następuje zdefiniowanie kolorów, członów oraz stawów.
 
 Jeśli chodzi o człony, można zauważyć, że zdefiniowanie są jego wielkości (za pomocą parametrów zczytanych z plików yaml), koloru, oraz jego początku (ang. origin) opisanego w ten sposób, żeby łączył się on z kolejnym członem.
 
-Natomiast w przypadku stawów każdy z nich ma opisane, który człon jest jego rodzicem oraz dzieckiem, wokół której osi się obraca oraz jego początek (ang.origin), aby było to zgodne z tabelą parametrów DH.
+Natomiast w przypadku stawów każdy z nich ma opisane, który człon jest jego rodzicem oraz dzieckiem, wokół której osi się obraca oraz jego początek (ang.origin), aby było to zgodne z tabelą parametrów DH. Jest również zdefiniowany typ stawów "revolute" wraz z podaniem ograniczeń ruchu.
 
-## 5.2 dynamic.urdf.xacro
+# 6. Katalog główn
 
-Ten plik jest analogiczny do pliku static.urdf.xacro, z tą róźnicą, że jest tam zdefiniowany inny typ stawów. Mianowicie:
+## dh.json
 
-`  <joint name="joint2" type="continuous">`
+Jest to plik, z którego sczytywane są parametry DH.
 
-W ten sposób umożliwione jest użytkownikowi za pomocą GUI sterowanie stawami.
+## rest.json
+
+Jest to plik, z którego sczytywane są restrykcje ruchu poszczególnych stawów robota.
