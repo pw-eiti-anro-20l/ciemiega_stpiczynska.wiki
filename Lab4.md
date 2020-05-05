@@ -7,15 +7,17 @@ Zaleca się korzystać z ROS w wersji Melodic dla Ubuntu 18.04. Aby uruchomić s
          chmod +x path_maker.py
          chmod +x jint.py
          chmod +x jcmd.py
-         chmod +x **pliki_Klaudii**.py
+         chmod +x pliki_Klaudii.py
 
 
 1. W terminalu w folderze roboczym catkin wpisać polecenie 
 
         source devel/setup.bash
-        roslaunch lab3 display_dynamic.launch
+        roslaunch lab4 display_dynamic.launch
 
-1. Aby uruchomić obie wersje algorytmów w osobnym terminalu: `roslaunch both.launch`
+1. Aby uruchomić interpolator w osobnym terminalu: `rosrun lab4 jint`
+      * w osobnym terminalu polecenia wpisujemy w formacie `rosservice call /int -- <j1> <j2> <j3> <czas> <cokolwiek lub "tri" dla interpolacji nieliniowej>` lub, aby użyć jcmd: 'rosrun lab4 jcmd.py <j1> <j2> <j3> <czas> <cokolwiek lub "tri" dla interpolacji nieliniowej>'
+
 
 1. W Rviz należy widoki obu topiców i w obu zmienić sposób wyświetlania z "Pose" na "Axes" oraz dopasować parametry tak, by obie wersje były widoczne.
 
