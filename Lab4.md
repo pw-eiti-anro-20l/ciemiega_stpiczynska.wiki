@@ -35,7 +35,9 @@ W ramach testów poruszano robotem wydając odpowiednie komendy i sprawdzano, cz
 Dodatkowo przy pomocy narzędzia rqt_plot sprawdzono jak zmieniają się pozycje poszczególnych jointów robota dla tego samego polecenia w przypadku interpolacji liniowej i nieliniowej. Zgodnie z oczekiwaniami, w pierwszym przypadku zmieniały się one liniowo, a w drugim nieliniowo, co widać na poniższych rysunkach.
 
 Interpolacja liniowa:
+
 ![](https://user-images.githubusercontent.com/28408329/81092507-f87dfe00-8f00-11ea-87c0-26c7132cff78.png)
 
 Interpolacja nieliniowa:
+
 ![](https://user-images.githubusercontent.com/28408329/81092511-f9af2b00-8f00-11ea-90ff-3cb5706fb3e0.png)
