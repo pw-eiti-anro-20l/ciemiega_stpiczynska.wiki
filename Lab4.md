@@ -23,18 +23,17 @@ Zaleca się korzystać z ROS w wersji Melodic dla Ubuntu 18.04. Aby uruchomić s
 ## Struktura systemu
 
 Pierwszy schemat z rqt_graph jest bardziej czytelny jesdnak nie pokazuje połączenia topicu path_maker z rviz. Zostało ono pokazane na drugiej wersji schematu.
-![](https://user-images.githubusercontent.com/28408329/80094457-8dc6dd00-8566-11ea-888c-b2068436dc93.png)
-![](https://user-images.githubusercontent.com/28408329/80094453-8c95b000-8566-11ea-98a7-4ceb5cf20bc4.png)
+![](https://user-images.githubusercontent.com/28408329/81092509-f9169480-8f00-11ea-8cbe-a0ce147ebe50.png)
+![](https://user-images.githubusercontent.com/28408329/81092508-f9169480-8f00-11ea-971f-a3dd6da9ecd4.png)
 
 
 ## Testy
 W ramach testów poruszano robotem wydając odpowiednie komendy i sprawdzano, czy jego wizualizacja w rviz wraz z trajektorią ruchu końcówki robota zgadza się z oczekiwaniami. Wyniki jednego z takich testów w rviz przedstawiono na rysunku:
 
-![](https://user-images.githubusercontent.com/28408329/80094939-6de3e900-8567-11ea-8c76-bf3f8a34c565.png)
-
-![](https://user-images.githubusercontent.com/28408329/80094943-6f151600-8567-11ea-894d-73cd52b7b15a.png)
+![](https://user-images.githubusercontent.com/28408329/81092503-f7e56780-8f00-11ea-9f45-c49fb3d77e8f.png)
 
 Dodatkowo przy pomocy narzędzia rqt_plot sprawdzono jak zmieniają się pozycje poszczególnych jointów robota dla tego samego polecenia w przypadku interpolacji liniowej i nieliniowej. Zgodnie z oczekiwaniami, w pierwszym przypadku zmieniały się one liniowo, a w drugim nieliniowo, co widać na poniższych rysunkach.
 Interpolacja liniowa:
-
+![](https://user-images.githubusercontent.com/28408329/81092507-f87dfe00-8f00-11ea-87c0-26c7132cff78.png)
 Interpolacja nieliniowa:
+![](https://user-images.githubusercontent.com/28408329/81092511-f9af2b00-8f00-11ea-90ff-3cb5706fb3e0.png)
