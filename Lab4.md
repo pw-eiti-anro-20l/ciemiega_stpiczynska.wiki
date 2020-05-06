@@ -35,6 +35,10 @@ W ramach testów poruszano robotem wydając odpowiednie komendy i sprawdzano, cz
 
 ![](https://user-images.githubusercontent.com/28408329/81092503-f7e56780-8f00-11ea-9f45-c49fb3d77e8f.png)
 
+Sprawdzono również sposób poruszania się układu kartezjańskiego:
+
+![](https://github.com/klaudiii/images/blob/master/anro1.PNG)
+
 Dodatkowo przy pomocy narzędzia rqt_plot sprawdzono jak zmieniają się pozycje poszczególnych jointów robota dla tego samego polecenia w przypadku interpolacji liniowej i nieliniowej. Zgodnie z oczekiwaniami, w pierwszym przypadku zmieniały się one liniowo, a w drugim nieliniowo, co widać na poniższych rysunkach.
 
 Interpolacja liniowa:
