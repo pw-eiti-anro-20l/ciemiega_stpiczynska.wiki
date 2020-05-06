@@ -7,7 +7,7 @@ Zaleca się korzystać z ROS w wersji Melodic dla Ubuntu 18.04. Aby uruchomić s
          chmod +x path_maker.py
          chmod +x jint.py
          chmod +x jcmd.py
-         chmod +x pliki_Klaudii.py
+         chmod +x pliki_oint.py
 
 
 1. W terminalu w folderze roboczym catkin wpisać polecenie 
@@ -15,10 +15,11 @@ Zaleca się korzystać z ROS w wersji Melodic dla Ubuntu 18.04. Aby uruchomić s
         source devel/setup.bash
         roslaunch lab4 display_dynamic.launch
 
-1. Aby uruchomić interpolator w osobnym terminalu: `rosrun lab4 jint.py`
-      * w osobnym terminalu polecenia wpisujemy w formacie `rosservice call /int -- <j1> <j2> <j3> <czas> <cokolwiek lub "tri" dla interpolacji nieliniowej>` lub, aby użyć jcmd: 'rosrun lab4 jcmd.py <j1> <j2> <j3> <czas> <cokolwiek lub "tri" dla interpolacji nieliniowej>'
+1. Aby uruchomić interpolator w osobnym terminalu: `rosrun lab4 jint.py` lub `rosrun lab4 oint.py` w przypadku pewnego układu w przestrzeni operacyjnej
+      * w przypadku polecenia z węzłem oint w Rviz należy dodać "Pose" z zakładki "/oint_pose" oraz w widoku zmienić z "Pose" na "Axes"
+      * w osobnym terminalu polecenia wpisujemy w formacie `rosservice call /int -- <j1> <j2> <j3> <czas> <cokolwiek lub "tri" dla interpolacji nieliniowej>` lub, aby użyć jcmd: 'rosrun lab4 jcmd.py <j1> <j2> <j3> <czas> <cokolwiek lub "tri" dla interpolacji nieliniowej>', a w przypadku interpolacji pewnego układu w przestrzeni operacyjnej
 
-1. Aby śledzić trajektorię należy w osobnym terminalu wpisać `rosrun lab4 path_maker.py`
+1. Aby śledzić trajektorię należy w osobnym terminalu wpisać `rosrun lab4 path_maker.py` rosservice call /int -- <j1> <j2> <j3> <qx> <qy> <qz> <qw> <czas> <cokolwiek lub "tri" dla interpolacji nieliniowej>`
 
 1. Program zamknąć należy poleceniem `Ctrl+C` w odpowiednich oknach terminala.
 
