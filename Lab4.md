@@ -25,9 +25,12 @@ Zaleca się korzystać z ROS w wersji Melodic dla Ubuntu 18.04. Aby uruchomić s
 
 ## Struktura systemu
 
-Pierwszy schemat z rqt_graph jest bardziej czytelny jesdnak nie pokazuje połączenia topicu path_maker z rviz. Zostało ono pokazane na drugiej wersji schematu.
+Pierwszy schemat z rqt_graph jest bardziej czytelny jednak nie pokazuje połączenia topicu path_maker z rviz. Zostało ono pokazane na drugiej wersji schematu.
 ![](https://user-images.githubusercontent.com/28408329/81092509-f9169480-8f00-11ea-8cbe-a0ce147ebe50.png)
 ![](https://user-images.githubusercontent.com/28408329/81092508-f9169480-8f00-11ea-971f-a3dd6da9ecd4.png)
+
+W wersji z węzłem oint część schematu rqt_graph, dotycząca omawianej część wygląda następująco:
+![](https://github.com/klaudiii/images/blob/master/anro_wykrespop.png)
 
 
 ## Testy
