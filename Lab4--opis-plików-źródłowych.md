@@ -26,7 +26,12 @@ Ten plik wprowadza alternatywny wysyłania argumentów do algorytmu z programu j
 
 ## 1.4 oint.py
 
-W tym pliku wykonywany jest algorytm interpolacji ruchu układu kartezjańskiego w wersji liniowej lub nieliniowej. W tym pliku najpierw sprawdzane jest, czy możliwa jest interpolacja, jeśli nie zwraca status False. Jeśli było to możliwe, dokonywane jest interpolacja, a na koniec jej status jest zmieniany na True.
+W tym pliku wykonywany jest algorytm interpolacji ruchu układu kartezjańskiego w wersji liniowej lub nieliniowej. W tym pliku najpierw sprawdzane jest, czy możliwa jest interpolacja, jeśli nie zwraca status False. Jeśli było to możliwe, dokonywane jest interpolacja, a na koniec jej status jest zmieniany na True. W programie tworzone są węzły i wiadomości wysyłane na tematy:
+
+`    rospy.init_node('oint_srv')`
+    `pub = rospy.Publisher('oint_pose', PoseStamped, queue_size=10)`
+    `path_pub = rospy.Publisher('pathing', Path, queue_size=10)`
+    `s = rospy.Service('oint', oint_control, handle_interpolation)`
 
 # 2. Katalog srv
 
