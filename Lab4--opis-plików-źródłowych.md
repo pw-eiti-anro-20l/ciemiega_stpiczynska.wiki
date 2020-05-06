@@ -24,8 +24,16 @@ gdzie dla wartości i = 'tri' działa interpolacja nieliniowa, a dla innych wart
 
 Ten plik wprowadza alternatywny wysyłania argumentów do algorytmu z programu jint.py
 
+## 1.4 oint.py
+
+W tym pliku wykonywany jest algorytm interpolacji ruchu układu kartezjańskiego w wersji liniowej lub nieliniowej. W tym pliku najpierw sprawdzane jest, czy możliwa jest interpolacja, jeśli nie zwraca status False. Jeśli było to możliwe, dokonywane jest interpolacja, a na koniec jej status jest zmieniany na True.
+
 # 2. Katalog srv
 
 ## 2.1 jint_control.srv
 
 W tym pliku określone są parametry dla programu jint.py
+
+## 2.2 oint_control.srv
+
+W tym pliku określone są parametry dla programu oint.py
