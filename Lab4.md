@@ -51,3 +51,13 @@ Interpolacja liniowa:
 Interpolacja nieliniowa:
 
 ![](https://user-images.githubusercontent.com/28408329/81092511-f9af2b00-8f00-11ea-90ff-3cb5706fb3e0.png)
+
+Tak samo przy użyciu rqt_plot sprawdzono jak zmieniają się pozycje układu kartezjańskiego. Tak jak w przykładzie z układem robota, w pierwszym przypadku zmieniały się one liniowo, a w drugim nieliniowo. Przedstawione jest to poniżej.
+
+Interpolacja liniowa: 
+
+![](https://github.com/klaudiii/images/blob/master/pozycja%20liniowa.png)
+
+Interpolacja nieliniowa:
+
+![](https://github.com/klaudiii/images/blob/master/pozycja%20nieliniowa.png)
