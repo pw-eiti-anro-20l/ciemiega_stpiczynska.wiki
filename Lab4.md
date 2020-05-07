@@ -19,7 +19,7 @@ Zaleca się korzystać z ROS w wersji Melodic dla Ubuntu 18.04. Aby uruchomić s
       * w przypadku polecenia z węzłem oint w Rviz należy dodać "Pose" z zakładki "/oint_pose" oraz w widoku zmienić z "Pose" na "Axes"
       * w osobnym terminalu polecenia wpisujemy w formacie `rosservice call /int -- <j1> <j2> <j3> <czas> <cokolwiek lub "tri" dla interpolacji nieliniowej>` lub, aby użyć jcmd: 'rosrun lab4 jcmd.py <j1> <j2> <j3> <czas> <cokolwiek lub "tri" dla interpolacji nieliniowej>', a w przypadku interpolacji pewnego układu w przestrzeni operacyjnej
 
-1. Aby śledzić trajektorię należy w osobnym terminalu wpisać `rosrun lab4 path_maker.py` rosservice call /int -- <j1> <j2> <j3> <qx> <qy> <qz> <qw> <czas> <cokolwiek lub "tri" dla interpolacji nieliniowej>`
+1. Aby śledzić trajektorię należy w osobnym terminalu wpisać `rosrun lab4 path_maker.py` 
 
 1. Program zamknąć należy poleceniem `Ctrl+C` w odpowiednich oknach terminala.
 
