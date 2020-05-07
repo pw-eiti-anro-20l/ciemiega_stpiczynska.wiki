@@ -7,7 +7,7 @@ Zaleca się korzystać z ROS w wersji Melodic dla Ubuntu 18.04. Aby uruchomić s
          chmod +x path_maker.py
          chmod +x jint.py
          chmod +x jcmd.py
-         chmod +x pliki_oint.py
+         chmod +x oint.py
 
 
 1. W terminalu w folderze roboczym catkin wpisać polecenie 
