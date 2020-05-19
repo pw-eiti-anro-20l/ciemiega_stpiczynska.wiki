@@ -17,3 +17,9 @@ Po czym następuje wyliczenie kinematyki odwrotnej, która na koniec jest zapisy
     jointState.position = theta
     jointState.velocity = []
     jointState.effort = []
+
+# Katalog launch
+
+## inverted_kin.launch
+
+Plik ten uruchamia Rviz-a i węzeł obliczający kinematykę odwrotną.
