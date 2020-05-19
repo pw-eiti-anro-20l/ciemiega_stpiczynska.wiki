@@ -13,6 +13,14 @@ Zaleca się korzystać z ROS w wersji Melodic dla Ubuntu 18.04. Aby uruchomić s
         source devel/setup.bash
         roslaunch lab5 inverted_kin.launch
 
+Żeby urochomić trajektorię, w której końcówka robota porusza się po elipsie (po komendzie source devel/setup.bash) należy wpisać:
+
+        roslaunch lab5 circle.launch
+
+Natomiast jeśli chodzi o poruszanie się po prostokącie:
+
+        roslaunch lab5 rectangle.launch
+
 1. Aby uruchomić interpolator w osobnym terminalu:`rosrun lab5 oint.py` 
       * w osobnym terminalu polecenia wpisujemy w formacie `rosservice call /oint -- <j1> <j2> <j3> <qx> <qy> <qz> <qw> <czas> <cokolwiek lub "tri" dla interpolacji nieliniowej>`
 
