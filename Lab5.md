@@ -25,3 +25,9 @@ Natomiast jeśli chodzi o poruszanie się po prostokącie:
       * w osobnym terminalu polecenia wpisujemy w formacie `rosservice call /oint -- <j1> <j2> <j3> <qx> <qy> <qz> <qw> <czas> <cokolwiek lub "tri" dla interpolacji nieliniowej>`
 
 1. Program zamknąć należy poleceniem `Ctrl+C` w odpowiednich oknach terminala.
+
+## Struktura systemu
+
+Poniższy rysunek pokazuję strukturę systemu, w którym trajektorja ruchu robota obliczana jest za pomocą odwrotnej kinematyki. Przykładowo jest również pokazana struktura dla ruchu po elipsie (analogicznie byłoby w przypadku prostokąta).
+![](https://github.com/klaudiii/images/blob/master/graph_circle.png)
+
