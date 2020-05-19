@@ -11,9 +11,9 @@ Zaleca się korzystać z ROS w wersji Melodic dla Ubuntu 18.04. Aby uruchomić s
 1. W terminalu w folderze roboczym catkin wpisać polecenie 
 
         source devel/setup.bash
-        roslaunch lab4 inverted_kin.launch
+        roslaunch lab5 inverted_kin.launch
 
-1. Aby uruchomić interpolator w osobnym terminalu:`rosrun lab4 oint.py` 
+1. Aby uruchomić interpolator w osobnym terminalu:`rosrun lab5 oint.py` 
       * w osobnym terminalu polecenia wpisujemy w formacie `rosservice call /oint -- <j1> <j2> <j3> <qx> <qy> <qz> <qw> <czas> <cokolwiek lub "tri" dla interpolacji nieliniowej>`
 
 1. Program zamknąć należy poleceniem `Ctrl+C` w odpowiednich oknach terminala.
