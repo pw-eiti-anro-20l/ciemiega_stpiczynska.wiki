@@ -21,8 +21,7 @@ Natomiast jeśli chodzi o poruszanie się po prostokącie:
 
         roslaunch lab5 rectangle.launch
 
-1. Aby uruchomić interpolator w osobnym terminalu:`rosrun lab5 oint.py` 
-      * w osobnym terminalu polecenia wpisujemy w formacie `rosservice call /oint -- <j1> <j2> <j3> <qx> <qy> <qz> <qw> <czas> <cokolwiek lub "tri" dla interpolacji nieliniowej>`
+1. Aby wydawać komendy w osobnym terminalu polecenia wpisujemy w formacie `rosservice call /oint -- <j1> <j2> <j3> <qx> <qy> <qz> <qw> <czas> <cokolwiek lub "tri" dla interpolacji nieliniowej>`
 
 1. Program zamknąć należy poleceniem `Ctrl+C` w odpowiednich oknach terminala.
 
